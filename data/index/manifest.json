@@ -1,0 +1,301 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimension": 384,
+  "documents": 26,
+  "chunks": 181,
+  "corpus_sha256": "99f7b7a16dd78f2efd15442e39bbb480dbd08e17ddc37a620c1bf1e26a60cc77",
+  "chunking": {
+    "max_words": 180,
+    "overlap_words": 30
+  },
+  "quarantined": [],
+  "duplicates": [],
+  "documents_meta": {
+    "adas-features": {
+      "id": "adas-features",
+      "title": "Common driver assistance features",
+      "topic": "adas",
+      "path": "adas-features.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Advanced_driver-assistance_system",
+        "https://en.wikipedia.org/wiki/Adaptive_cruise_control"
+      ],
+      "sha256": "066ecee53c2c67c56d54b271a28fecf43d77decb8be00b20170f78ef3bc146c9"
+    },
+    "adas-sensors": {
+      "id": "adas-sensors",
+      "title": "Sensors used for driver assistance",
+      "topic": "adas",
+      "path": "adas-sensors.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Advanced_driver-assistance_system",
+        "https://en.wikipedia.org/wiki/Lidar",
+        "https://en.wikipedia.org/wiki/Sensor_fusion"
+      ],
+      "sha256": "d3e00358b0e668708ecc356ad21a40bd5509663e1ae3d139b5c78b6e883ccc8b"
+    },
+    "battery-ageing": {
+      "id": "battery-ageing",
+      "title": "How electric car batteries age",
+      "topic": "battery",
+      "path": "battery-ageing.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+        "https://en.wikipedia.org/wiki/State_of_health"
+      ],
+      "sha256": "7003166f9ad5c9750cfd8079911f69e779989d192341588e128a8f94316da68e"
+    },
+    "battery-chemistries": {
+      "id": "battery-chemistries",
+      "title": "NMC and LFP battery chemistries",
+      "topic": "battery",
+      "path": "battery-chemistries.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery",
+        "https://en.wikipedia.org/wiki/Lithium_nickel_manganese_cobalt_oxides"
+      ],
+      "sha256": "52121d03947e39f568cb6b6ac396e626b9c7fa2de77d1aed8ffc3fc60eac473b"
+    },
+    "battery-terminology": {
+      "id": "battery-terminology",
+      "title": "Battery terminology for electric vehicles",
+      "topic": "battery",
+      "path": "battery-terminology.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/State_of_charge",
+        "https://en.wikipedia.org/wiki/State_of_health",
+        "https://en.wikipedia.org/wiki/Battery_management_system"
+      ],
+      "sha256": "88f74d9494e1e5d45cb282d6b480036def0806f1d6f75e622e463b968bc65eb0"
+    },
+    "charging-connectors-europe": {
+      "id": "charging-connectors-europe",
+      "title": "Charging connectors used in Europe",
+      "topic": "charging",
+      "path": "charging-connectors-europe.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Type_2_connector",
+        "https://en.wikipedia.org/wiki/Combined_Charging_System",
+        "https://en.wikipedia.org/wiki/CHAdeMO"
+      ],
+      "sha256": "9d49595c2679a8320249b9f9847652da6f8b3422ca80e0ec5addcf7d868da81f"
+    },
+    "charging-power-levels": {
+      "id": "charging-power-levels",
+      "title": "Typical charging power levels at home and on the road",
+      "topic": "charging",
+      "path": "charging-power-levels.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Charging_station"
+      ],
+      "sha256": "319ee296d365b9553fd85e7679d4499a363c91a0267fa8d9e100a97500a1cae7"
+    },
+    "charging-trip-planning": {
+      "id": "charging-trip-planning",
+      "title": "Planning charging stops on long trips",
+      "topic": "charging",
+      "path": "charging-trip-planning.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Charging_station"
+      ],
+      "sha256": "4778f60507a8f6462d58957a5e73e29554f6b0e65ded3e96b20484af7cc2fd24"
+    },
+    "connected-car-data": {
+      "id": "connected-car-data",
+      "title": "Connected cars, eCall and data protection",
+      "topic": "software",
+      "path": "connected-car-data.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/ECall",
+        "https://en.wikipedia.org/wiki/General_Data_Protection_Regulation"
+      ],
+      "sha256": "4efb38849bdf990016e897c063d3b97f79e0d3242c8aac054393b7425c8f2d0b"
+    },
+    "energy-efficiency": {
+      "id": "energy-efficiency",
+      "title": "Energy consumption and efficiency of electric cars",
+      "topic": "efficiency",
+      "path": "energy-efficiency.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Electric_car_energy_efficiency",
+        "https://en.wikipedia.org/wiki/Drag_coefficient"
+      ],
+      "sha256": "8ece7cb83a2bb68d3f6b465cc2e728d6dbafdf1c7deb846711af1fd279ff1184"
+    },
+    "ev-charging-basics": {
+      "id": "ev-charging-basics",
+      "title": "AC and DC charging of electric cars",
+      "topic": "charging",
+      "path": "ev-charging-basics.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Charging_station"
+      ],
+      "sha256": "78636c17bc50bfd13ae4b9ddcbb14be48fb51623fab7810bc79e316581040f50"
+    },
+    "ev-charging-speed-factors": {
+      "id": "ev-charging-speed-factors",
+      "title": "What affects the charging speed of an electric car",
+      "topic": "charging",
+      "path": "ev-charging-speed-factors.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Charging_station",
+        "https://en.wikipedia.org/wiki/Lithium-ion_battery"
+      ],
+      "sha256": "418b50150a05f7184b5a4f72c18159e2589c6f0bef5f458423defcd9c82a5891"
+    },
+    "ev-cold-weather": {
+      "id": "ev-cold-weather",
+      "title": "Electric cars in cold weather",
+      "topic": "climate",
+      "path": "ev-cold-weather.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Lithium-ion_battery",
+        "https://en.wikipedia.org/wiki/Heat_pump"
+      ],
+      "sha256": "c39b16e5b0ce1030168e247011274b05e36eff51a18d85dfeb7970928fb5fbd2"
+    },
+    "ev-hot-weather": {
+      "id": "ev-hot-weather",
+      "title": "Electric cars in hot weather and summer",
+      "topic": "climate",
+      "path": "ev-hot-weather.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Lithium-ion_battery"
+      ],
+      "sha256": "ec1535c3b6ac1ca77aa180fe8f4a1e8d4c85b8a878cf46cc5f2f6a9954bc7022"
+    },
+    "high-voltage-safety": {
+      "id": "high-voltage-safety",
+      "title": "High-voltage safety boundaries",
+      "topic": "safety",
+      "path": "high-voltage-safety.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Electric_car"
+      ],
+      "sha256": "cf3f35f06b39cc91bc2105278203cbc1e97f8582f952d606485c7fe341383aa6"
+    },
+    "infotainment-basics": {
+      "id": "infotainment-basics",
+      "title": "Infotainment systems and smartphone integration",
+      "topic": "infotainment",
+      "path": "infotainment-basics.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/In-car_entertainment",
+        "https://en.wikipedia.org/wiki/CarPlay",
+        "https://en.wikipedia.org/wiki/Android_Auto"
+      ],
+      "sha256": "6aa6dd11ef41e42f951d5213e968dcd60b3a124fd3e78c8b4060e32ffdb2d0d4"
+    },
+    "intelligent-mobility": {
+      "id": "intelligent-mobility",
+      "title": "Intelligent mobility, V2X and mobility as a service",
+      "topic": "mobility",
+      "path": "intelligent-mobility.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Vehicle-to-everything",
+        "https://en.wikipedia.org/wiki/Mobility_as_a_service",
+        "https://en.wikipedia.org/wiki/Carsharing"
+      ],
+      "sha256": "632f72f3973bb330b418aa48303d86adb3ab7d5788294827a84735c7241ddc27"
+    },
+    "maintenance-concepts": {
+      "id": "maintenance-concepts",
+      "title": "General maintenance concepts for electric and combustion cars",
+      "topic": "maintenance",
+      "path": "maintenance-concepts.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Electric_car"
+      ],
+      "sha256": "970bd6367a62b2dbc9efcfd3972bda53f003846fb554f333c169c2ce1d3ab08f"
+    },
+    "ota-updates": {
+      "id": "ota-updates",
+      "title": "Over-the-air software updates",
+      "topic": "software",
+      "path": "ota-updates.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Over-the-air_update",
+        "https://en.wikipedia.org/wiki/Software-defined_vehicle"
+      ],
+      "sha256": "8c7974b76242f32e23cc4556b030cb67da1406e9ff8c8484934874b708c62956"
+    },
+    "powertrain-types": {
+      "id": "powertrain-types",
+      "title": "Types of powertrains: BEV, PHEV, HEV, MHEV and FCEV",
+      "topic": "powertrain",
+      "path": "powertrain-types.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Hybrid_electric_vehicle",
+        "https://en.wikipedia.org/wiki/Plug-in_hybrid",
+        "https://en.wikipedia.org/wiki/Fuel_cell_vehicle"
+      ],
+      "sha256": "00f066c92f10c09d96a81c9d32b376d6b7c6ffb75ef641049a975e3b3a657273"
+    },
+    "range-test-cycles": {
+      "id": "range-test-cycles",
+      "title": "WLTP range and real-world range",
+      "topic": "efficiency",
+      "path": "range-test-cycles.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Worldwide_Harmonised_Light_Vehicles_Test_Procedure"
+      ],
+      "sha256": "110fdd9e7a913dea61ab898d3a55ca5dfcc4eb3f82323ba40d2abf4517b6e5d8"
+    },
+    "regenerative-braking": {
+      "id": "regenerative-braking",
+      "title": "Regenerative braking and one-pedal driving",
+      "topic": "driving",
+      "path": "regenerative-braking.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Regenerative_braking",
+        "https://en.wikipedia.org/wiki/Engine_braking"
+      ],
+      "sha256": "a471bc68bd455690f076b09fd440edfb8d7d1d3c38d01d9ad623d9e3f31e6287"
+    },
+    "sae-automation-levels": {
+      "id": "sae-automation-levels",
+      "title": "Levels of driving automation",
+      "topic": "adas",
+      "path": "sae-automation-levels.md",
+      "references": [
+        "https://www.sae.org/standards/content/j3016_202104/",
+        "https://en.wikipedia.org/wiki/Self-driving_car"
+      ],
+      "sha256": "05f6f6f870ace987a941f06be7b9eca9fc868b706ac7f9b529d3c8299c522729"
+    },
+    "smart-charging-v2g": {
+      "id": "smart-charging-v2g",
+      "title": "Smart charging, bidirectional charging and Plug & Charge",
+      "topic": "charging",
+      "path": "smart-charging-v2g.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Vehicle-to-grid",
+        "https://en.wikipedia.org/wiki/ISO_15118"
+      ],
+      "sha256": "b681d75f282cb93394bc2379c98d6fc684cfa3aca29e98ab0e6ca73211882472"
+    },
+    "tyres-and-efficiency": {
+      "id": "tyres-and-efficiency",
+      "title": "Tyres, tyre pressure and the EU tyre label",
+      "topic": "maintenance",
+      "path": "tyres-and-efficiency.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Tire_label",
+        "https://en.wikipedia.org/wiki/Rolling_resistance"
+      ],
+      "sha256": "7544a65e5f82374e0ffd4bb91e55037d0bc7b3f4353030fb4dd4e712c8b8d087"
+    },
+    "vehicle-specifications-glossary": {
+      "id": "vehicle-specifications-glossary",
+      "title": "Glossary of vehicle specifications",
+      "topic": "specifications",
+      "path": "vehicle-specifications-glossary.md",
+      "references": [
+        "https://en.wikipedia.org/wiki/Horsepower",
+        "https://en.wikipedia.org/wiki/Torque",
+        "https://en.wikipedia.org/wiki/Drag_coefficient"
+      ],
+      "sha256": "663a40822bd13475970c70b2e557cfe8202f19d4e85535e12bf291f6b96248ea"
+    }
+  }
+}

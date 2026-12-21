@@ -38,6 +38,7 @@ class AssistantResponse:
     retrieval: RetrievalResult | None
     memory: list[Turn]
     latency_ms: dict[str, float] = field(default_factory=dict)
+    support: dict[str, float] = field(default_factory=dict)  # similarities behind the abstention decision
 
 
 class Assistant:
@@ -91,16 +92,17 @@ class Assistant:
             t = time.perf_counter()
             question_similarity = float((self.index.vectors @ self.index.embedder.embed([question])[0]).max())
             timings["question_check_ms"] = (time.perf_counter() - t) * 1000
+        support = {"top_similarity": retrieval.top_similarity, "question_similarity": question_similarity}
         if (retrieval.top_similarity < self.settings.min_support_similarity
                 or question_similarity < self.settings.min_question_similarity):
             answer = Answer("insufficient_information", INSUFFICIENT, "none", confidence="none", notes=notes)
-            return self._finish(session, question, answer, context, retrieval, timings, start)
+            return self._finish(session, question, answer, context, retrieval, timings, start, support)
 
         t = time.perf_counter()
         answer = self._generate(question, context, retrieval, history)
         answer.notes = notes + answer.notes
         timings["generation_ms"] = (time.perf_counter() - t) * 1000
-        return self._finish(session, question, answer, context, retrieval, timings, start)
+        return self._finish(session, question, answer, context, retrieval, timings, start, support)
 
     def _generate(self, question: str, context: ContextualQuery, retrieval: RetrievalResult,
                   history: list[Turn]) -> Answer:
@@ -137,8 +139,10 @@ class Assistant:
         return Answer("answered", generated, self.llm.name, llm_sources, explanation=generated,
                       confidence=confidence)
 
-    def _finish(self, session, question, answer, context, retrieval, timings, start) -> AssistantResponse:
+    def _finish(self, session, question, answer, context, retrieval, timings, start,
+                support: dict[str, float] | None = None) -> AssistantResponse:
         session.add(Turn(question, context.retrieval_query, answer.text, answer.status, answer.cited_doc_ids,
                          context.carried_terms))
         timings["total_ms"] = (time.perf_counter() - start) * 1000
-        return AssistantResponse(session.id, question, answer, context, retrieval, list(session.turns), timings)
+        return AssistantResponse(session.id, question, answer, context, retrieval, list(session.turns), timings,
+                                 support or {})

@@ -50,6 +50,7 @@ class TurnResult:
     status: str
     cited_docs: list[str]
     top_similarity: float | None
+    question_similarity: float | None
     latency_ms: float
 
 
@@ -76,7 +77,8 @@ def run_conversations(assistant: Assistant, rows: list[dict], method: str, memor
                 chunk_docs=[h.chunk.doc_id for h in hits],
                 doc_ranking=r.retrieval.doc_ids if r.retrieval else [],
                 status=r.answer.status, cited_docs=list(r.answer.cited_doc_ids),
-                top_similarity=r.retrieval.top_similarity if r.retrieval else None,
+                top_similarity=r.support.get("top_similarity"),
+                question_similarity=r.support.get("question_similarity"),
                 latency_ms=r.latency_ms["total_ms"],
             ))
         assistant.sessions.delete(session_id)

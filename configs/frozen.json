@@ -1,0 +1,23 @@
+{
+  "note": "Chosen on the dev split only, before the held-out split was run.",
+  "method": "max-margin midpoint between answerable and to-be-declined dev turns (see calibrate.py)",
+  "chosen_at_commit": "5d4a092",
+  "support_check": {
+    "threshold": 0.4481,
+    "separable": true,
+    "highest_decline": 0.3661441206932068,
+    "lowest_answerable": 0.5300030708312988,
+    "margin": 0.1639
+  },
+  "question_check": {
+    "threshold": 0.2463,
+    "separable": true,
+    "highest_decline": 0.1235707476735115,
+    "lowest_answerable": 0.36893588304519653,
+    "margin": 0.2454
+  },
+  "settings": {
+    "min_support_similarity": 0.4481,
+    "min_question_similarity": 0.2463
+  }
+}
