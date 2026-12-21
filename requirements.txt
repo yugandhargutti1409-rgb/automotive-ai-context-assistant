@@ -1,0 +1,18 @@
+# Runtime dependencies for the hosted Streamlit app, the Docker image and CI (Linux, Python 3.12).
+# Versions are the ones the evaluation and tests ran with. Torch comes straight from the CPU-only
+# wheel so no CUDA libraries are downloaded. On Windows or macOS, install the package with
+# `pip install -e ".[dev]"` instead (see README).
+torch @ https://download.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64"
+sentence-transformers==6.3.0
+transformers==5.27.1
+faiss-cpu==1.16.1
+numpy==2.5.5
+pandas==3.1.2
+pyyaml==6.0.5
+pydantic==2.14.4
+pydantic-settings==2.16.4
+fastapi==0.168.4
+uvicorn==0.58.0
+httpx==0.29.0
+streamlit==1.69.0
+plotly==7.2.0
