@@ -36,8 +36,16 @@ class KnowledgeIndex:
     manifest: dict
 
     @classmethod
-    def from_chunks(cls, chunks: list[Chunk], documents: dict[str, dict], vectors: np.ndarray,
-                    embedder: Embedder, manifest: dict, k1: float = 1.5, b: float = 0.75) -> KnowledgeIndex:
+    def from_chunks(
+        cls,
+        chunks: list[Chunk],
+        documents: dict[str, dict],
+        vectors: np.ndarray,
+        embedder: Embedder,
+        manifest: dict,
+        k1: float = 1.5,
+        b: float = 0.75,
+    ) -> KnowledgeIndex:
         if len(chunks) != len(vectors):
             raise IndexError_("chunk and vector counts differ")
         vectors = np.ascontiguousarray(vectors, dtype=np.float32)
@@ -61,12 +69,19 @@ def corpus_hash(chunks: list[Chunk]) -> str:
 
 
 def _doc_meta(doc: Document) -> dict:
-    return {"id": doc.id, "title": doc.title, "topic": doc.topic, "path": doc.path,
-            "references": list(doc.references), "sha256": doc.sha256}
+    return {
+        "id": doc.id,
+        "title": doc.title,
+        "topic": doc.topic,
+        "path": doc.path,
+        "references": list(doc.references),
+        "sha256": doc.sha256,
+    }
 
 
-def build_index(kb_dir: Path, embedder: Embedder, max_words: int = 180, overlap: int = 30,
-                k1: float = 1.5, b: float = 0.75) -> tuple[KnowledgeIndex, IngestReport]:
+def build_index(
+    kb_dir: Path, embedder: Embedder, max_words: int = 180, overlap: int = 30, k1: float = 1.5, b: float = 0.75
+) -> tuple[KnowledgeIndex, IngestReport]:
     documents, chunks, report = load_corpus(kb_dir, max_words, overlap)
     vectors = embedder.embed([chunk_search_text(c.title, c.section, c.text) for c in chunks])
     manifest = {

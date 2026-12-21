@@ -38,8 +38,13 @@ testpaths = ["tests"]
 markers = ["model: needs the sentence-transformers embedding model (downloaded on first use)"]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long regular expressions and the stopword list read better unbroken.
+"src/autocontext/generation/guard.py" = ["E501"]
+"src/autocontext/index/text.py" = ["E501"]

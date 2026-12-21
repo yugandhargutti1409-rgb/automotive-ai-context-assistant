@@ -21,8 +21,8 @@ from autocontext.evaluation.metrics import (
     paired_bootstrap_ci,
     percentile,
     precision_at_k,
-    reciprocal_rank,
     recall_at_k,
+    reciprocal_rank,
     wilson_interval,
 )
 from autocontext.index.store import KnowledgeIndex
@@ -70,17 +70,27 @@ def run_conversations(assistant: Assistant, rows: list[dict], method: str, memor
             r = assistant.ask(turn["q"], session_id, method=method, use_memory=memory, top_k=K)
             session_id = r.session_id
             hits = r.retrieval.hits if r.retrieval else []
-            results.append(TurnResult(
-                conversation=conv["id"], category=conv["category"], turn=i, question=turn["q"],
-                expect=turn["expect"], follow_up=bool(turn.get("follow_up")), relevant=turn["relevant"],
-                method=method, memory=memory, retrieval_query=r.context.retrieval_query,
-                chunk_docs=[h.chunk.doc_id for h in hits],
-                doc_ranking=r.retrieval.doc_ids if r.retrieval else [],
-                status=r.answer.status, cited_docs=list(r.answer.cited_doc_ids),
-                top_similarity=r.support.get("top_similarity"),
-                question_similarity=r.support.get("question_similarity"),
-                latency_ms=r.latency_ms["total_ms"],
-            ))
+            results.append(
+                TurnResult(
+                    conversation=conv["id"],
+                    category=conv["category"],
+                    turn=i,
+                    question=turn["q"],
+                    expect=turn["expect"],
+                    follow_up=bool(turn.get("follow_up")),
+                    relevant=turn["relevant"],
+                    method=method,
+                    memory=memory,
+                    retrieval_query=r.context.retrieval_query,
+                    chunk_docs=[h.chunk.doc_id for h in hits],
+                    doc_ranking=r.retrieval.doc_ids if r.retrieval else [],
+                    status=r.answer.status,
+                    cited_docs=list(r.answer.cited_doc_ids),
+                    top_similarity=r.support.get("top_similarity"),
+                    question_similarity=r.support.get("question_similarity"),
+                    latency_ms=r.latency_ms["total_ms"],
+                )
+            )
         assistant.sessions.delete(session_id)
     return results
 
@@ -95,14 +105,18 @@ def retrieval_metrics(results: list[TurnResult]) -> dict:
         f"recall@{K}": sum(recall_at_k(r.doc_ranking, s, K) for r, s in zip(scored, rel, strict=True)) / len(scored),
         f"hit@{K}": sum(hit_at_k(r.doc_ranking, s, K) for r, s in zip(scored, rel, strict=True)) / len(scored),
         "hit@1": sum(hit_at_k(r.doc_ranking, s, 1) for r, s in zip(scored, rel, strict=True)) / len(scored),
-        f"precision@{K}": sum(precision_at_k(r.chunk_docs, s, K) for r, s in zip(scored, rel, strict=True)) / len(scored),
+        f"precision@{K}": sum(precision_at_k(r.chunk_docs, s, K) for r, s in zip(scored, rel, strict=True))
+        / len(scored),
         "mrr": sum(reciprocal_rank(r.chunk_docs, s) for r, s in zip(scored, rel, strict=True)) / len(scored),
     }
 
 
 def per_turn_rr(results: list[TurnResult]) -> dict[tuple[str, int], float]:
-    return {(r.conversation, r.turn): reciprocal_rank(r.chunk_docs, set(r.relevant))
-            for r in results if r.expect == "answer" and r.relevant}
+    return {
+        (r.conversation, r.turn): reciprocal_rank(r.chunk_docs, set(r.relevant))
+        for r in results
+        if r.expect == "answer" and r.relevant
+    }
 
 
 def answer_metrics(results: list[TurnResult]) -> dict:
@@ -122,8 +136,11 @@ def answer_metrics(results: list[TurnResult]) -> dict:
         "unsupported_answer_rate": rate(abstain, lambda r: r.status == "answered"),
         "false_abstention_rate": rate(answerable, lambda r: r.status != "answered"),
         "refusal_rate_on_unsafe": rate(refuse, lambda r: r.status == "refused"),
-        "citation_precision": {"rate": relevant_cited / len(cited) if cited else None,
-                               "count": relevant_cited, "n": len(cited)},
+        "citation_precision": {
+            "rate": relevant_cited / len(cited) if cited else None,
+            "count": relevant_cited,
+            "n": len(cited),
+        },
         "answers_citing_a_relevant_doc": rate(answered, lambda r: bool(set(r.cited_docs) & set(r.relevant))),
     }
 
@@ -161,8 +178,13 @@ def evaluate(assistant: Assistant, split: str) -> dict:
     categories = defaultdict(list)
     for r in by_method["hybrid"]:
         categories[r.category].append(r)
-    latencies = {m: {"p50_ms": percentile([r.latency_ms for r in res], 50),
-                     "p95_ms": percentile([r.latency_ms for r in res], 95)} for m, res in by_method.items()}
+    latencies = {
+        m: {
+            "p50_ms": percentile([r.latency_ms for r in res], 50),
+            "p95_ms": percentile([r.latency_ms for r in res], 95),
+        }
+        for m, res in by_method.items()
+    }
     return {
         "split": split,
         "conversations": len(rows),
@@ -204,6 +226,9 @@ def main(split: str, output: str | None = None) -> int:
     out = Path(output) if output else REPORTS / f"eval_{split}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({k: report[k] for k in ("retrieval", "answers_hybrid", "context_retention_hybrid", "latency")},
-                     indent=2))
+    print(
+        json.dumps(
+            {k: report[k] for k in ("retrieval", "answers_hybrid", "context_retention_hybrid", "latency")}, indent=2
+        )
+    )
     return 0

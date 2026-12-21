@@ -50,8 +50,12 @@ def paired_bootstrap_ci(a: list[float], b: list[float], n_boot: int = 5000, seed
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(diff), size=(n_boot, len(diff)))
     means = diff[idx].mean(axis=1)
-    return {"mean": float(diff.mean()), "ci_low": float(np.percentile(means, 2.5)),
-            "ci_high": float(np.percentile(means, 97.5)), "n": len(diff)}
+    return {
+        "mean": float(diff.mean()),
+        "ci_low": float(np.percentile(means, 2.5)),
+        "ci_high": float(np.percentile(means, 97.5)),
+        "n": len(diff),
+    }
 
 
 def percentile(values: list[float], q: float) -> float:

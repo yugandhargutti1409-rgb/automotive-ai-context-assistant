@@ -61,8 +61,14 @@ def confidence_label(top_similarity: float, threshold: float) -> str:
     return "low"
 
 
-def extractive_answer(question: str, hits: list[ScoredChunk], embedder: Embedder, max_chunks: int = 4,
-                      max_sentences: int = 4, per_chunk: int = 2) -> tuple[str, list[Source]]:
+def extractive_answer(
+    question: str,
+    hits: list[ScoredChunk],
+    embedder: Embedder,
+    max_chunks: int = 4,
+    max_sentences: int = 4,
+    per_chunk: int = 2,
+) -> tuple[str, list[Source]]:
     """Pick the sentences most similar to the question from the top chunks and cite them."""
     candidates: list[tuple[int, str]] = []
     for ci, hit in enumerate(hits[:max_chunks]):
@@ -97,7 +103,16 @@ def extractive_answer(question: str, hits: list[ScoredChunk], embedder: Embedder
         if ci not in numbers:
             hit = hits[ci]
             numbers[ci] = len(numbers) + 1
-            sources.append(Source(numbers[ci], hit.chunk.chunk_id, hit.chunk.doc_id, hit.chunk.title,
-                                  hit.chunk.section, hit.chunk.text, hit.similarity))
+            sources.append(
+                Source(
+                    numbers[ci],
+                    hit.chunk.chunk_id,
+                    hit.chunk.doc_id,
+                    hit.chunk.title,
+                    hit.chunk.section,
+                    hit.chunk.text,
+                    hit.similarity,
+                )
+            )
         parts.append(f"{sentence} [{numbers[ci]}]")
     return " ".join(parts), sources

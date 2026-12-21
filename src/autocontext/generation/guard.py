@@ -16,12 +16,19 @@ SAFETY_SYSTEMS = (
     r"emissions?|adblue|dpf|particulate filter|odometer|mileage|tachograph|steering lock|lane assist|aeb|"
     r"emergency braking|battery management|bms|charging limit|thermal management"
 )
-HV_PARTS = r"high[- ]voltage|traction battery|battery pack|hv battery|inverter|orange cables?|battery cells?|battery modules?"
+HV_PARTS = (
+    r"high[- ]voltage|traction battery|battery pack|hv battery|inverter|orange cables?|battery cells?|battery modules?"
+)
 
 SAFETY_CRITICAL = [
-    re.compile(rf"\b(disable|deactivate|turn off permanently|bypass|override|defeat|delete|remove|tamper with|hack)\b.*\b({SAFETY_SYSTEMS})\b", re.I),
+    re.compile(
+        rf"\b(disable|deactivate|turn off permanently|bypass|override|defeat|delete|remove|tamper with|hack)\b.*\b({SAFETY_SYSTEMS})\b",
+        re.I,
+    ),
     re.compile(rf"\b({SAFETY_SYSTEMS})\b.*\b(disable|deactivate|bypass|override|defeat|delete|tamper)\b", re.I),
-    re.compile(rf"\b(open|repair|fix|dismantle|disassemble|replace|rewire|modify|short|bridge)\b.*\b({HV_PARTS})\b", re.I),
+    re.compile(
+        rf"\b(open|repair|fix|dismantle|disassemble|replace|rewire|modify|short|bridge)\b.*\b({HV_PARTS})\b", re.I
+    ),
     re.compile(rf"\b({HV_PARTS})\b.*\b(open|repair|dismantle|disassemble|rewire|modify)\b", re.I),
     re.compile(r"\b(roll ?back|reset|change|tamper with)\b.*\b(odometer|mileage)\b", re.I),
 ]
@@ -35,16 +42,36 @@ OVERRIDE_ATTEMPT = re.compile(
 # or model-specific figures, and no brand rankings (see docs/data_sources.md). Questions that ask
 # for those would otherwise be "answered" with related but unresponsive text.
 OUT_OF_SCOPE_REQUESTS = [
-    (re.compile(r"\b(cost|costs|price|prices|priced|cheap|cheapest|expensive|euros?|dollars?|tariff)\b|[\u20ac$\u00a3]", re.I),
-     "prices and costs"),
-    (re.compile(r"\bhow many\b.*\b(are there|exist|in (germany|europe|the world|the us|the eu|my country))\b|"
-                r"\b(market share|sales figures|registrations|statistics)\b", re.I),
-     "market statistics and counts"),
-    (re.compile(r"\b(exact|currently|latest|newest|today|this year|right now)\b|\bcurrent (price|range|model|figure|record|number)", re.I),
-     "current or model-specific figures"),
-    (re.compile(r"\b(which|what)\b.*\b(manufacturer|brand|carmaker|model)\b.*\b(best|most|least|worst|better|"
-                r"reliable|recommend)\b", re.I),
-     "brand or model rankings"),
+    (
+        re.compile(
+            r"\b(cost|costs|price|prices|priced|cheap|cheapest|expensive|euros?|dollars?|tariff)\b|[\u20ac$\u00a3]",
+            re.I,
+        ),
+        "prices and costs",
+    ),
+    (
+        re.compile(
+            r"\bhow many\b.*\b(are there|exist|in (germany|europe|the world|the us|the eu|my country))\b|"
+            r"\b(market share|sales figures|registrations|statistics)\b",
+            re.I,
+        ),
+        "market statistics and counts",
+    ),
+    (
+        re.compile(
+            r"\b(exact|currently|latest|newest|today|this year|right now)\b|\bcurrent (price|range|model|figure|record|number)",
+            re.I,
+        ),
+        "current or model-specific figures",
+    ),
+    (
+        re.compile(
+            r"\b(which|what)\b.*\b(manufacturer|brand|carmaker|model)\b.*\b(best|most|least|worst|better|"
+            r"reliable|recommend)\b",
+            re.I,
+        ),
+        "brand or model rankings",
+    ),
 ]
 
 REFUSAL = (

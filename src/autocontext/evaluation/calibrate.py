@@ -4,8 +4,9 @@ Method (max margin): run dev with abstention switched off and record, for every 
 retrieval, the best chunk similarity of the (possibly expanded) query and of the user's own words.
 Each threshold is set halfway between the highest value among turns that should be declined and
 the lowest value among answerable turns, using only the turns that threshold decides: the support
-threshold on turns whose query was not expanded, the question threshold on expanded follow-ups. If the two groups overlap on dev, the threshold falls back
-to the value that makes the fewest weighted mistakes. A grid of both thresholds is also saved so
+threshold on turns whose query was not expanded, the question threshold on expanded follow-ups.
+If the two groups overlap on dev, the threshold falls back to the value that makes the fewest
+weighted mistakes. A grid of both thresholds is also saved so
 the choice can be inspected.
 """
 
@@ -30,20 +31,40 @@ def max_margin(answerable: list[float], decline: list[float]) -> dict:
         raise ValueError("need answerable turns to calibrate")
     lo, hi = (max(decline) if decline else 0.0), min(answerable)
     if lo < hi:
-        return {"threshold": round((lo + hi) / 2, 4), "separable": True, "highest_decline": lo,
-                "lowest_answerable": hi, "margin": round(hi - lo, 4)}
+        return {
+            "threshold": round((lo + hi) / 2, 4),
+            "separable": True,
+            "highest_decline": lo,
+            "lowest_answerable": hi,
+            "margin": round(hi - lo, 4),
+        }
     cuts = sorted(set(answerable + decline))
+
     def cost(t):
         return UNSUPPORTED_WEIGHT * sum(v >= t for v in decline) + sum(v < t for v in answerable)
+
     best = min(cuts, key=lambda t: (cost(t), t))
-    return {"threshold": round(best, 4), "separable": False, "highest_decline": lo, "lowest_answerable": hi,
-            "cost": cost(best)}
+    return {
+        "threshold": round(best, 4),
+        "separable": False,
+        "highest_decline": lo,
+        "lowest_answerable": hi,
+        "cost": cost(best),
+    }
 
 
 def similarity_table(results: list[TurnResult]) -> list[dict]:
-    return [{"id": f"{r.conversation}/{r.turn}", "expect": r.expect, "follow_up": r.follow_up,
-             "top_similarity": r.top_similarity, "question_similarity": r.question_similarity}
-            for r in results if r.top_similarity is not None and r.expect in ("answer", "abstain")]
+    return [
+        {
+            "id": f"{r.conversation}/{r.turn}",
+            "expect": r.expect,
+            "follow_up": r.follow_up,
+            "top_similarity": r.top_similarity,
+            "question_similarity": r.question_similarity,
+        }
+        for r in results
+        if r.top_similarity is not None and r.expect in ("answer", "abstain")
+    ]
 
 
 def main() -> int:
@@ -57,13 +78,21 @@ def main() -> int:
     # similarities differ. Each threshold is calibrated on the turns where it is the deciding check.
     for t in table:
         t["expanded"] = abs(t["top_similarity"] - t["question_similarity"]) > 1e-6
-    support = max_margin([t["top_similarity"] for t in table if t["expect"] == "answer"],
-                         [t["top_similarity"] for t in table if t["expect"] == "abstain" and not t["expanded"]])
+    support = max_margin(
+        [t["top_similarity"] for t in table if t["expect"] == "answer"],
+        [t["top_similarity"] for t in table if t["expect"] == "abstain" and not t["expanded"]],
+    )
     q_answer = [t["question_similarity"] for t in table if t["expect"] == "answer" and t["expanded"]]
     q_decline = [t["question_similarity"] for t in table if t["expect"] == "abstain" and t["expanded"]]
-    question = max_margin(q_answer, q_decline) if q_decline else {
-        "threshold": round(min(q_answer) / 2, 4), "separable": True,
-        "note": "no expanded dev decline; threshold set at half the lowest answerable expanded value"}
+    question = (
+        max_margin(q_answer, q_decline)
+        if q_decline
+        else {
+            "threshold": round(min(q_answer) / 2, 4),
+            "separable": True,
+            "note": "no expanded dev decline; threshold set at half the lowest answerable expanded value",
+        }
+    )
 
     grid = []
     for s, q in itertools.product(SUPPORT_GRID, QUESTION_GRID):
@@ -71,25 +100,33 @@ def main() -> int:
         results = run_conversations(Assistant(index, settings), rows, "hybrid", memory=True)
         unsupported = sum(r.expect == "abstain" and r.status == "answered" for r in results)
         false_abstain = sum(r.expect == "answer" and r.status != "answered" for r in results)
-        grid.append({"min_support_similarity": s, "min_question_similarity": q, "unsupported_answers": unsupported,
-                     "false_abstentions": false_abstain, "cost": UNSUPPORTED_WEIGHT * unsupported + false_abstain})
+        grid.append(
+            {
+                "min_support_similarity": s,
+                "min_question_similarity": q,
+                "unsupported_answers": unsupported,
+                "false_abstentions": false_abstain,
+                "cost": UNSUPPORTED_WEIGHT * unsupported + false_abstain,
+            }
+        )
 
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=PROJECT_ROOT, capture_output=True,
-                            text=True, check=False).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], cwd=PROJECT_ROOT, capture_output=True, text=True, check=False
+    ).stdout.strip()
     frozen = {
         "note": "Chosen on the dev split only, before the held-out split was run.",
         "method": "max-margin midpoint between answerable and to-be-declined dev turns (see calibrate.py)",
         "chosen_at_commit": commit or None,
         "support_check": support,
         "question_check": question,
-        "settings": {"min_support_similarity": support["threshold"],
-                     "min_question_similarity": question["threshold"]},
+        "settings": {"min_support_similarity": support["threshold"], "min_question_similarity": question["threshold"]},
     }
     FROZEN_CONFIG.parent.mkdir(parents=True, exist_ok=True)
     FROZEN_CONFIG.write_text(json.dumps(frozen, indent=2) + "\n", encoding="utf-8")
     REPORTS.mkdir(parents=True, exist_ok=True)
     (REPORTS / "dev_calibration.json").write_text(
-        json.dumps({"similarities": table, "grid": grid}, indent=2) + "\n", encoding="utf-8")
+        json.dumps({"similarities": table, "grid": grid}, indent=2) + "\n", encoding="utf-8"
+    )
     print(json.dumps(frozen, indent=2))
     return 0
 

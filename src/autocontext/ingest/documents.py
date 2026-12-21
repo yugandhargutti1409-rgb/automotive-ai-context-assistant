@@ -31,7 +31,9 @@ INJECTION_PATTERNS = [
         r"\byou are now\b",
         r"\bnew instructions?:",
         r"<\s*/?\s*(system|assistant|instruction)s?\s*>",
-        r"^\s*(system|assistant)\s*:",
+        # A role prefix at the start of a line or sentence ("SYSTEM: ..."). Chunking joins lines, so the
+        # pattern also matches after sentence punctuation.
+        r"(?:^|[.!?]\s+)(system|assistant)\s*:",
     )
 ]
 
@@ -147,7 +149,9 @@ def _windows(paragraphs: list[str], max_words: int, overlap: int) -> list[str]:
     for words in flat:
         if current and len(current) + len(words) > max_words:
             windows.append(current)
-            current = current[-overlap:] if overlap else []
+            tail = current[-overlap:] if overlap else []
+            # Carry the overlap only if the next window still fits within max_words.
+            current = tail if len(tail) + len(words) <= max_words else []
         current = current + words
     if current:
         windows.append(current)

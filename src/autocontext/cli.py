@@ -14,11 +14,26 @@ def _build_index(args) -> int:
     from autocontext.index.store import build_index, save_index
 
     s = load_settings()
-    index, report = build_index(s.knowledge_base_dir, SentenceTransformerEmbedder(s.embedding_model),
-                                s.max_chunk_words, s.chunk_overlap_words, s.bm25_k1, s.bm25_b)
+    index, report = build_index(
+        s.knowledge_base_dir,
+        SentenceTransformerEmbedder(s.embedding_model),
+        s.max_chunk_words,
+        s.chunk_overlap_words,
+        s.bm25_k1,
+        s.bm25_b,
+    )
     save_index(index, s.index_dir)
-    print(json.dumps({"documents": report.documents, "chunks": report.chunks,
-                      "duplicates": report.duplicates, "quarantined": report.quarantined}, indent=2))
+    print(
+        json.dumps(
+            {
+                "documents": report.documents,
+                "chunks": report.chunks,
+                "duplicates": report.duplicates,
+                "quarantined": report.quarantined,
+            },
+            indent=2,
+        )
+    )
     return 0
 
 
