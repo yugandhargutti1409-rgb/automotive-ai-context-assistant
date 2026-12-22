@@ -1,6 +1,10 @@
 # AutoContext: Automotive AI Context Assistant
 
+[![CI](https://github.com/yugandhargutti1409-rgb/automotive-ai-context-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/yugandhargutti1409-rgb/automotive-ai-context-assistant/actions/workflows/ci.yml)
+
 AutoContext answers questions about electric-vehicle charging, batteries, efficiency, driver assistance, infotainment and connected-car software. Every answer comes from a small knowledge base and cites its sources. The assistant keeps the conversation in memory, so a follow-up such as *"How does cold weather affect it?"* is understood in the context of the previous question. When the knowledge base does not support an answer, it says so instead of guessing.
+
+**Live demo:** [autocontext-assistant.streamlit.app](https://autocontext-assistant.streamlit.app) (retrieval with extractive answers only; no language model runs on the free hosting tier, and the first load after a pause can take a minute).
 
 The project is a research and portfolio prototype. It explains general concepts. It is **not certified diagnostic or repair software** and gives no safety-critical repair instructions.
 
